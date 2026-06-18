@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# wuf-web
 
-## Getting Started
+Next.js 16 webapp for WUF — auth, a resumable 5-block onboarding wizard (with
+three breed-entry paths), a profile editor, a chat UI over the assistant API,
+and a read-only admin panel. Talks to Supabase directly for auth + profile CRUD
+(RLS-protected) and to `wuf-api` for the assistant. UI in Spanish.
 
-First, run the development server:
+Design: `../docs/superpowers/specs/2026-06-18-wuf-v1-design.md`
+Plan: `../docs/superpowers/plans/2026-06-18-wuf-web.md`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Layout
+
+```
+src/
+  proxy.ts                 Next 16 route guard (was "middleware"): session + auth redirect
+  lib/
+    supabase/client.ts     browser client
+    supabase/server.ts     server client (cookies)
+    api.ts                 fetch wrapper to wuf-api (/chat, /greeting, /breed/identify)
+    profile.ts             profile CRUD against Supabase
+    schemas.ts             zod schemas per onboarding block
+  app/
+    login, register        email + Google auth
+    auth/callback          OAuth code exchange
+    onboarding/            wizard shell + page router + steps/
+    chat/                  chat over the assistant API
+    profile/               editor
+    admin/                 read-only user list (admins allowlist)
+  components/
+    WizardStepper, BreedPicker, ChatWindow
+tests/                     vitest unit tests
+e2e/                       Playwright happy path (opt-in)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.local.example .env.local   # fill in Supabase + NEXT_PUBLIC_API_URL
+npm run test                       # unit tests (vitest)
+npm run dev                        # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`NEXT_PUBLIC_*` vars are inlined at build time — after editing `.env.local`,
+restart `npm run dev` (or rebuild) for changes to take effect.
 
-## Learn More
+To use the app end-to-end you need: a Supabase project with the `wuf-api` schema
+applied + email/Google auth enabled, and a running `wuf-api` (the assistant).
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Var                             | Purpose                                  |
+|---------------------------------|------------------------------------------|
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase project URL                     |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/publishable key (browser)  |
+| `NEXT_PUBLIC_API_URL`           | wuf-api base URL                         |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tests
 
-## Deploy on Vercel
+- `npm run test` — vitest unit tests (schemas, API client, WizardStepper, BreedPicker).
+- `npm run e2e` — Playwright register→onboard→chat. Needs a running app + Supabase
+  (email auth) + `wuf-api`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (Railway)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Railway builds with `npm run build` and serves with `npm run start`. Set
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and
+`NEXT_PUBLIC_API_URL` (the deployed `wuf-api` URL) as service variables. Point
+the Supabase Site URL + Google OAuth redirect at the Railway domain
+(`/auth/callback`).
