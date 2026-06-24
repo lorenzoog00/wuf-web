@@ -51,20 +51,32 @@ export function BreedPicker({ onChange }: { onChange: (v: BreedValue) => void })
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="border px-3 py-1 rounded" onClick={() => choose("known")}>
+        <button
+          type="button"
+          className={`wuf-chip ${path === "known" ? "wuf-chip-active" : ""}`}
+          onClick={() => choose("known")}
+        >
           Conozco la raza
         </button>
-        <button type="button" className="border px-3 py-1 rounded" onClick={() => choose("photo_ai")}>
+        <button
+          type="button"
+          className={`wuf-chip ${path === "photo_ai" ? "wuf-chip-active" : ""}`}
+          onClick={() => choose("photo_ai")}
+        >
           Subir foto
         </button>
-        <button type="button" className="border px-3 py-1 rounded" onClick={() => choose("mixed_quiz")}>
+        <button
+          type="button"
+          className={`wuf-chip ${path === "mixed_quiz" ? "wuf-chip-active" : ""}`}
+          onClick={() => choose("mixed_quiz")}
+        >
           Es mestizo
         </button>
       </div>
 
       {path === "known" && (
         <input
-          className="border p-2 w-full rounded"
+          className="wuf-input"
           placeholder="Raza"
           onChange={(e) => onChange({ breed_source: "known", breed: e.target.value })}
         />
@@ -72,34 +84,34 @@ export function BreedPicker({ onChange }: { onChange: (v: BreedValue) => void })
 
       {path === "photo_ai" && (
         <div className="space-y-2">
-          <input type="file" accept="image/*" onChange={onPhoto} />
-          {loading && <p className="text-sm text-gray-400">Identificando…</p>}
-          {candidates.map((c) => (
-            <button
-              key={c.breed}
-              type="button"
-              className="border px-3 py-1 rounded mr-2"
-              onClick={() => onChange({ breed_source: "photo_ai", breed: c.breed })}
-            >
-              {c.breed} ({Math.round(c.confidence * 100)}%)
-            </button>
-          ))}
+          <input type="file" accept="image/*" onChange={onPhoto} className="text-sm text-stone-600" />
+          {loading && <p className="text-sm text-stone-400">Identificando…</p>}
+          <div className="flex flex-wrap gap-2">
+            {candidates.map((c) => (
+              <button
+                key={c.breed}
+                type="button"
+                className="wuf-chip"
+                onClick={() => onChange({ breed_source: "photo_ai", breed: c.breed })}
+              >
+                {c.breed} ({Math.round(c.confidence * 100)}%)
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
       {path === "mixed_quiz" && (
         <div className="space-y-3">
           {QUIZ.map((item) => (
-            <div key={item.key}>
-              <p className="text-sm">{item.q}</p>
+            <div key={item.key} className="space-y-1.5">
+              <p className="text-sm font-semibold text-stone-700">{item.q}</p>
               <div className="flex gap-2">
                 {item.options.map((o) => (
                   <button
                     key={o}
                     type="button"
-                    className={`border px-3 py-1 rounded ${
-                      traits[item.key] === o ? "bg-black text-white" : ""
-                    }`}
+                    className={`wuf-chip ${traits[item.key] === o ? "wuf-chip-active" : ""}`}
                     onClick={() => {
                       const t = { ...traits, [item.key]: o };
                       setTraits(t);

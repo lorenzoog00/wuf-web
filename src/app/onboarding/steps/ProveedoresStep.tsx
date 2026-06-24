@@ -39,18 +39,19 @@ export function ProveedoresStep() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold">Proveedores</h2>
+      <h2 className="text-2xl font-bold text-stone-900">Proveedores</h2>
+      <p className="text-sm text-stone-500">Tu veterinario y estética de confianza.</p>
       {FIELDS.map(([k, label]) => (
         <input
           key={k}
-          className="border p-2 w-full rounded"
+          className="wuf-input"
           placeholder={label}
           value={f[k]}
           onChange={(e) => set(k, e.target.value)}
         />
       ))}
       {err && <p className="text-red-600 text-sm">{err}</p>}
-      <button className="bg-black text-white p-2 rounded" onClick={next}>
+      <button className="wuf-btn w-full" onClick={next}>
         Continuar
       </button>
     </section>

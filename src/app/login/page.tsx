@@ -26,31 +26,39 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto max-w-sm p-6 space-y-4">
-      <h1 className="text-2xl font-bold">Iniciar sesión</h1>
-      <input
-        className="border p-2 w-full rounded"
-        placeholder="Correo"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <input
-        className="border p-2 w-full rounded"
-        type="password"
-        placeholder="Contraseña"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      {error && <p className="text-red-600 text-sm">{error}</p>}
-      <button className="bg-black text-white w-full p-2 rounded" onClick={signIn}>
-        Entrar
-      </button>
-      <button className="border w-full p-2 rounded" onClick={google}>
-        Entrar con Google
-      </button>
-      <a className="text-sm underline block" href="/register">
-        Crear cuenta
-      </a>
+    <main className="flex min-h-screen items-center justify-center p-6">
+      <div className="wuf-card w-full max-w-sm space-y-6 p-8">
+        <div className="space-y-1 text-center">
+          <div className="text-4xl">🐾</div>
+          <h1 className="font-display text-3xl font-bold text-stone-900">WUF</h1>
+          <p className="text-sm text-stone-500">Tu asistente para el cuidado de tu perro</p>
+        </div>
+        <div className="space-y-3">
+          <input
+            className="wuf-input"
+            placeholder="Correo"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <input
+            className="wuf-input"
+            type="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <button className="wuf-btn w-full" onClick={signIn}>
+            Entrar
+          </button>
+          <button className="wuf-btn-ghost w-full" onClick={google}>
+            Entrar con Google
+          </button>
+        </div>
+        <a className="block text-center text-sm font-semibold text-orange-700 hover:underline" href="/register">
+          Crear cuenta
+        </a>
+      </div>
     </main>
   );
 }

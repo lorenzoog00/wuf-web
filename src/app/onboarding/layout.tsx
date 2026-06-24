@@ -3,5 +3,15 @@ export default function OnboardingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <main className="mx-auto max-w-lg p-6">{children}</main>;
+  return (
+    <main className="min-h-screen px-4 py-8">
+      <div className="mx-auto max-w-lg">
+        <div className="mb-5 flex items-center gap-2">
+          <span className="text-2xl">🐾</span>
+          <span className="font-display text-xl font-bold text-stone-900">WUF</span>
+        </div>
+        <div className="wuf-card p-6 sm:p-8">{children}</div>
+      </div>
+    </main>
+  );
 }

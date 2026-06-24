@@ -9,17 +9,40 @@ export const STEPS = [
 export type StepKey = (typeof STEPS)[number]["key"];
 
 export function WizardStepper({ current }: { current: StepKey }) {
+  const currentIdx = STEPS.findIndex((s) => s.key === current);
   return (
-    <ol className="flex flex-wrap gap-3 text-sm mb-6">
-      {STEPS.map((s) => (
-        <li
-          key={s.key}
-          data-active={s.key === current}
-          className={s.key === current ? "font-bold" : "text-gray-400"}
-        >
-          {s.label}
-        </li>
-      ))}
+    <ol className="mb-7 flex items-center">
+      {STEPS.map((s, i) => {
+        const active = i === currentIdx;
+        const done = i < currentIdx;
+        return (
+          <li key={s.key} className="flex items-center">
+            <span className="flex items-center gap-2">
+              <span
+                className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold transition ${
+                  active
+                    ? "bg-orange-600 text-white shadow-sm"
+                    : done
+                      ? "bg-orange-200 text-orange-800"
+                      : "bg-stone-200 text-stone-400"
+                }`}
+              >
+                {done ? "✓" : i + 1}
+              </span>
+              <span
+                className={`hidden text-sm sm:inline ${
+                  active ? "font-bold text-stone-900" : "text-stone-400"
+                }`}
+              >
+                {s.label}
+              </span>
+            </span>
+            {i < STEPS.length - 1 && (
+              <span className={`mx-2 h-px w-4 sm:w-6 ${done ? "bg-orange-300" : "bg-stone-200"}`} />
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

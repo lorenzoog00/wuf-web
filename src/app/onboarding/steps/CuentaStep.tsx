@@ -25,16 +25,17 @@ export function CuentaStep() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-semibold">Tu cuenta</h2>
-      <label className="block text-sm">Tu número de WhatsApp</label>
+      <h2 className="text-2xl font-bold text-stone-900">Tu cuenta</h2>
+      <p className="text-sm text-stone-500">Lo usamos para coordinar con tu veterinario y estética.</p>
+      <label className="wuf-label">Tu número de WhatsApp</label>
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         value={whatsapp}
         onChange={(e) => setWhatsapp(e.target.value)}
         placeholder="+52 1 55 ..."
       />
       {err && <p className="text-red-600 text-sm">{err}</p>}
-      <button className="bg-black text-white p-2 rounded" onClick={next}>
+      <button className="wuf-btn w-full" onClick={next}>
         Continuar
       </button>
     </section>

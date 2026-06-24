@@ -19,28 +19,36 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="mx-auto max-w-sm p-6 space-y-4">
-      <h1 className="text-2xl font-bold">Crear cuenta</h1>
-      <input
-        className="border p-2 w-full rounded"
-        placeholder="Correo"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <input
-        className="border p-2 w-full rounded"
-        type="password"
-        placeholder="Contraseña"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      {error && <p className="text-red-600 text-sm">{error}</p>}
-      <button className="bg-black text-white w-full p-2 rounded" onClick={signUp}>
-        Registrarme
-      </button>
-      <a className="text-sm underline block" href="/login">
-        Ya tengo cuenta
-      </a>
+    <main className="flex min-h-screen items-center justify-center p-6">
+      <div className="wuf-card w-full max-w-sm space-y-6 p-8">
+        <div className="space-y-1 text-center">
+          <div className="text-4xl">🐾</div>
+          <h1 className="font-display text-3xl font-bold text-stone-900">Crear cuenta</h1>
+          <p className="text-sm text-stone-500">Empieza a cuidar mejor a tu perro</p>
+        </div>
+        <div className="space-y-3">
+          <input
+            className="wuf-input"
+            placeholder="Correo"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <input
+            className="wuf-input"
+            type="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <button className="wuf-btn w-full" onClick={signUp}>
+            Registrarme
+          </button>
+        </div>
+        <a className="block text-center text-sm font-semibold text-orange-700 hover:underline" href="/login">
+          Ya tengo cuenta
+        </a>
+      </div>
     </main>
   );
 }

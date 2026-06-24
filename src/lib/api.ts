@@ -30,6 +30,14 @@ export async function getGreeting(token: string, dogId: string): Promise<string>
   return data.reply;
 }
 
+export async function getHistory(
+  token: string,
+  dogId: string,
+): Promise<{ role: "user" | "assistant"; content: string }[]> {
+  const data = await call(`/history?dog_id=${dogId}`, token, { method: "GET" });
+  return data.messages ?? [];
+}
+
 export async function identifyBreed(token: string, imageDataUrl: string) {
   const data = await call("/breed/identify", token, {
     method: "POST",

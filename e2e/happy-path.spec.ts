@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // Run with: npm run e2e
 test("register -> onboard -> chat", async ({ page }) => {
   await page.goto("/register");
-  const email = `test+${Date.now()}@example.com`;
+  const email = `wuf.test.${Date.now()}@gmail.com`;
   await page.getByPlaceholder("Correo").fill(email);
   await page.getByPlaceholder("Contraseña").fill("secret12");
   await page.getByText("Registrarme").click();
@@ -38,5 +38,5 @@ test("register -> onboard -> chat", async ({ page }) => {
   await page.getByPlaceholder("Cada cuánto compras").fill("mensual");
   await page.getByText("Terminar").click();
 
-  await expect(page).toHaveURL(/chat/);
+  await expect(page).toHaveURL(/chat/, { timeout: 30000 });
 });

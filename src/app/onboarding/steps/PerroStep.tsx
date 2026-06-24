@@ -42,28 +42,28 @@ export function PerroStep() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold">Tu perro</h2>
+      <h2 className="text-2xl font-bold text-stone-900">Tu perro</h2>
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         placeholder="Nombre del perro"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
       <BreedPicker onChange={setBreed} />
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         placeholder="Edad (años)"
         value={ageYears}
         onChange={(e) => setAgeYears(e.target.value)}
       />
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         placeholder="Peso aproximado (kg)"
         value={weight}
         onChange={(e) => setWeight(e.target.value)}
       />
       <select
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         value={activity}
         onChange={(e) => setActivity(e.target.value)}
       >
@@ -72,7 +72,7 @@ export function PerroStep() {
         <option value="muy_activo">Muy activo</option>
       </select>
       {err && <p className="text-red-600 text-sm">{err}</p>}
-      <button className="bg-black text-white p-2 rounded" onClick={next}>
+      <button className="wuf-btn w-full" onClick={next}>
         Continuar
       </button>
     </section>

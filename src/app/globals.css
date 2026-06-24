@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf3e9;
+  --foreground: #2e211a;
+  --brand: #e8590c;
+  --brand-dark: #c2410c;
+  --line: #f2dcc6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fraunces);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1100px 560px at 100% -8%, #ffe6cf 0%, transparent 55%),
+    radial-gradient(820px 520px at -12% 108%, #fde0c6 0%, transparent 52%);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+@layer components {
+  /* Card surface */
+  .wuf-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: 0 22px 60px -28px rgba(124, 45, 18, 0.45);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Text inputs, selects, textareas */
+  .wuf-input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line);
+    background: #fff8f1;
+    padding: 0.65rem 0.95rem;
+    font-size: 15px;
+    color: #2e211a;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .wuf-input::placeholder { color: #bcab98; }
+  .wuf-input:focus {
+    border-color: #fb923c;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18);
+  }
+
+  .wuf-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #6b513d;
+  }
+
+  /* Primary pill button */
+  .wuf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    padding: 0.7rem 1.5rem;
+    box-shadow: 0 10px 22px -8px rgba(232, 89, 12, 0.65);
+    transition: background 0.15s ease, transform 0.12s ease;
+    cursor: pointer;
+  }
+  .wuf-btn:hover { background: var(--brand-dark); }
+  .wuf-btn:active { transform: scale(0.97); }
+  .wuf-btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+
+  /* Secondary / ghost pill button */
+  .wuf-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--brand-dark);
+    font-weight: 700;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid #f3d3b8;
+    transition: background 0.15s ease;
+    cursor: pointer;
+  }
+  .wuf-btn-ghost:hover { background: #fff3e9; }
+
+  /* Selectable chip (breed picker, options) */
+  .wuf-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff8f1;
+    color: #5b4636;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.95rem;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .wuf-chip:hover { border-color: #fb923c; background: #fff3e9; }
+  .wuf-chip-active {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
 }

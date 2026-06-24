@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { alimentacionSchema } from "@/lib/schemas";
-import { upsertDog } from "@/lib/profile";
+import { getDog, updateDog } from "@/lib/profile";
 
 export function AlimentacionStep() {
   const router = useRouter();
@@ -21,38 +21,48 @@ export function AlimentacionStep() {
   }
 
   async function finish() {
+    setErr("");
     const parsed = alimentacionSchema.safeParse(f);
     if (!parsed.success) {
       setErr("Completa los datos de alimentación");
       return;
     }
-    await upsertDog(f);
-    router.push("/chat");
+    try {
+      const dog = await getDog();
+      if (!dog?.id) {
+        router.push("/onboarding?step=perro");
+        return;
+      }
+      await updateDog(dog.id, f);
+      router.push("/chat");
+    } catch (error) {
+      setErr(error instanceof Error ? error.message : "No se pudo guardar la alimentación");
+    }
   }
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold">Alimentación</h2>
+      <h2 className="text-2xl font-bold text-stone-900">Alimentación</h2>
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         placeholder="Marca de croquetas"
         value={f.food_brand}
         onChange={(e) => set("food_brand", e.target.value)}
       />
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         placeholder="Tamaño de bolsa"
         value={f.bag_size}
         onChange={(e) => set("bag_size", e.target.value)}
       />
       <input
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         placeholder="Cada cuánto compras"
         value={f.purchase_frequency}
         onChange={(e) => set("purchase_frequency", e.target.value)}
       />
       <select
-        className="border p-2 w-full rounded"
+        className="wuf-input"
         value={f.preferred_store}
         onChange={(e) => set("preferred_store", e.target.value)}
       >
@@ -62,7 +72,7 @@ export function AlimentacionStep() {
         <option value="otra">Otra</option>
       </select>
       {err && <p className="text-red-600 text-sm">{err}</p>}
-      <button className="bg-black text-white p-2 rounded" onClick={finish}>
+      <button className="wuf-btn w-full" onClick={finish}>
         Terminar
       </button>
     </section>
